@@ -18,28 +18,41 @@
         /* Контейнер сетки */
         .grid-container {
             display: grid;
-            /* Задаём 4 колонки и 4 строки */
+            /* 4 равные колонки */
             grid-template-columns: repeat(4, 1fr);
-            grid-template-rows: 100px 100px 120px 60px;
-            /* Определяем именованные области (карту сетки) */
+            /* Высоты строк: первые две по 100px, третья — auto (подстроится под квадрат),
+               четвёртая — 60px под футер */
+            grid-template-rows: 100px 100px auto 60px;
+            /* Карта сетки: item5 занимает 2 колонки в третьей строке */
             grid-template-areas:
                 "item1 item1 item2 item2"
                 "item3 item3 item3 item3"
                 "item5 item5 . ."
                 ". . . item4";
-            gap: 15px; /* Промежутки между блоками */
+            gap: 15px;
             width: 90%;
             max-width: 1200px;
         }
 
-        /* Распределяем элементы по именованным областям */
-        .item1 { grid-area: item1; background-color: #A1E8AF; } /* Широкий блок (светло-зелёный) */
-        .item2 { grid-area: item2; background-color: #FFE156; } /* Во всю ширину (жёлтый) */
-        .item3 { grid-area: item3; background-color: #FF9F1C; } /* Нижний блок (оранжевый) */
-        .item4 { grid-area: item4; background-color: #4D96FF; } /* Футер (синий) */
-        .item5 { grid-area: item5; background-color: #FFB6B9; } /* Большой блок (розовый) */
+        /* Цветные элементы */
+        .item1 { grid-area: item1; background-color: #A1E8AF; }
+        .item2 { grid-area: item2; background-color: #FFE156; }
+        .item3 { grid-area: item3; background-color: #FF9F1C; }
+        .item4 { grid-area: item4; background-color: #4D96FF; }
+        
+        /* Большой блок — делаем квадратным */
+        .item5 {
+            grid-area: item5;
+            background-color: #FFB6B9;
+            /* Ключевое свойство: соотношение сторон 1:1 = квадрат.
+               Браузер сам вычислит высоту по ширине блока. */
+            aspect-ratio: 1 / 1;
+            /* Выравниваем блок по началу строки, чтобы он не растягивался
+               на всю доступную высоту auto-строки */
+            align-self: start;
+        }
 
-        /* Оформление элементов сетки */
+        /* Оформление элементов */
         .grid-item {
             display: flex;
             align-items: center;
@@ -55,14 +68,11 @@
 <body>
 
 <div class="grid-container">
-    <!-- Названия блоков изменены под образец на картинке -->
     <div class="grid-item item1">Широкий блок</div>
     <div class="grid-item item2">Во всю ширину</div>
     <div class="grid-item item3">Нижний блок</div>
     <div class="grid-item item4">Футер</div>
     <div class="grid-item item5">Большой блок</div>
-    <!-- Остальные элементы, которые были в исходнике, можно оставить скрытыми или удалить,
-         так как на картинке-образце их нет. Я оставил только нужные 5 блоков. -->
 </div>
 
 </body>
